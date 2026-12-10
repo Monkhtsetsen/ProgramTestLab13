@@ -1,0 +1,10 @@
+run 1:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.72s
+run 2:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.89s
+run 3:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.83s
+run 4:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.81s
+run 5:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.97s
+run 6:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.99s
+run 7:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.86s
+run 8:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 4.92s
+run 9:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 5.14s
+run 10:  @given(bad=outside(*LIMITS["lab"]), others=_others("lab")) E bad=41, 1 failed, 18 passed in 5.10s

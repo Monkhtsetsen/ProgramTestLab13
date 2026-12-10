@@ -80,3 +80,55 @@ Pynguin-ий assertion-ууд кодын **одоогийн** зан төлөв�
 үр дүн нь спекийн дагуу **зөв эсэхийг шалгасан** гэсэн үг биш. Салааны хамралт нь `if` бүрийн үнэн/худал
 талыг нэг удаа л ажиллуулахыг шаарддаг — хилийн тогтмол буруу байсан ч хил орчмын утгыг тестлэхийг
 албаддаггүй. Иймд өндөр хамралт = алдаагүй гэсэн баталгаа биш.
+
+---
+
+## Хэсэг B: Hypothesis — шинж чанарт суурилсан тест
+
+Файл: `tests_hypothesis/test_properties.py` — **19 шинж чанар, 5 өөр төрөл**:
+
+| Төрөл | Шинж чанарууд |
+|---|---|
+| Гаралтын олонлог | `test_letter_grade_in_valid_set` (A–F), `test_scholarship_in_valid_set` ({0, 50, 70, 100}) |
+| Алдааны гэрээ | `test_letter_grade_out_of_range_raises`, `test_gpa_empty_raises`, `test_gpa_with_invalid_score_raises`, `test_scholarship_bad_gpa_raises`, `test_scholarship_negative_credits_raises`, `total_score`-ийн **талбар бүрд** тусдаа 5 шинж (`test_total_score_{att,lab,quiz1,quiz2,exam}_out_of_range_raises`) |
+| Монотон | `test_letter_grade_monotonic`, `test_scholarship_monotonic` (gpa ба кредит өсөхөд тэтгэлэг буурахгүй) |
+| Муж / инвариант | `test_gpa_in_range` (0–4), `test_scholarship_violation_gives_zero`, `test_total_score_in_range_and_is_sum` (0–100, нийлбэртэй тэнцүү) |
+| Метаморф | `test_gpa_metamorphic_permute_and_duplicate` (дараалал солих, давхардуулах), `test_total_score_metamorphic_add_points` (нэг талбарт d нэмэхэд нийлбэр d-ээр өснө) |
+
+**`total_score`-ийн алдааны гэрээ:** талбар бүрийн хувьд НЭГ талбарыг спекийн мужаас гадуур — доод талд
+(`-10⁶ … lo`) БА дээд талд (`hi … 10⁶`), бүхэл ба бутархай тоогоор — үүсгэж, бусад дөрвөн талбарыг
+хүчинтэй мужид нь үүсгэсэн (`outside()` ба `_others()` туслах функцүүд). Ингэснээр «бусад нь хүчинтэй»
+тохиолдол үргэлж хангагдаж, алдаа зөвхөн шалгаж буй талбараас л гарах боломжтой болно.
+
+### Унасан гаралт ба сөрөг жишээ
+
+```bash
+pytest tests_hypothesis 2>&1 | tee results/hypothesis-bug.txt   # .hypothesis/-гүй цэвэр ажиллуулалт
+```
+
+Үр дүн: **1 failed, 18 passed** (`results/hypothesis-bug.txt`). Hypothesis-ийн хумисан (shrink хийсэн) сөрөг жишээ:
+
+```
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_lab_out_of_range_raises(
+E           bad=41,
+E           others={'att': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E       )
+```
+
+Өөрөөр хэлбэл `total_score(att=0, lab=41, quiz1=0, quiz2=0, exam=0)` нь ValueError өгөхгүй, 41 буцаана.
+
+**Спецификацитай харьцуулалт:** спек «лаб 0-40; гадуур бол ValueError» гэж заасан, тэгвэл 41 нь хүчингүй.
+Код харин `if lab < 0 or lab > 50:` гэж **50**-ийг дээд хил болгосон (алдааны мессеж нь «Лаб 0-40» гэж зөв
+бичигдсэн хэвээр). Иймд 40 < lab ≤ 50 утгууд хүлээн авагдана. Үр дагавар нь спекийн хоёр дахь заалт ч мөн
+зөрчигдөнө: `total_score(10, 50, 10, 10, 30) = 110` буюу «буцаах утга ҮРГЭЛЖ 0-100» гэдэг баталгаа эвдэрнэ.
+Hypothesis-ийн «Explanation» хэсэг ч алдаатай тохиолдолд л ажилласан мөрийг `calc.py:64` (`if quiz1 < 0 ...` —
+өөрөөр хэлбэл lab-ийн шалгалтыг ValueError-гүй давсан) гэж зааж байна.
+
+Илрүүлэлтийн тогтвортой байдал: `.hypothesis/`-ийг устгаад 10 удаа дахин ажиллуулахад (`results/hypothesis-repeat10.txt`) 10-уулаа энэ алдааг
+олсон. Шалтгаан нь стратеги: `outside(0, 40)` нь хилийн яг гаднах утгуудыг (41, 40.000…01) Hypothesis
+байнга сонгодог, бусад талбарууд үргэлж хүчинтэй. Багшийн хэмжилттэй харьцуулбал — бүх талбарыг нэгэн зэрэг
+өргөн мужаас үүсгэвэл «бусад нь хүчинтэй» тохиолдол ховор болдог тул алдаа ховор олддог байсан.

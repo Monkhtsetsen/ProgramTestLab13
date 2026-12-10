@@ -8,7 +8,7 @@
   [META]  метаморф              — оролтыг хувиргахад гаралт урьдчилан мэдэгдэх байдлаар өөрчлөгдөнө
 """
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -183,8 +183,20 @@ def test_total_score_att_out_of_range_raises(bad, others):
     _assert_field_rejected("att", bad, others)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="calc.py алдаа: lab-ийн дээд хил 50 (спек: 0-40) — total_score(0, 41, 0, 0, 0) ValueError өгөхгүй",
+)
 @given(bad=outside(*LIMITS["lab"]), others=_others("lab"))
+@example(bad=41, others={"att": 0, "quiz1": 0, "quiz2": 0, "exam": 0})  # results/hypothesis-bug.txt-ийн сөрөг жишээ
 def test_total_score_lab_out_of_range_raises(bad, others):
+    _assert_field_rejected("lab", bad, others)
+
+
+@given(bad=negative, others=_others("lab"))
+def test_total_score_lab_below_range_raises(bad, others):
+    # Дээрх xfail тест @example-ээр шууд унадаг тул бусад утгыг ажиллуулахгүй — lab-ийн гэрээний
+    # ажиллаж буй (доод) талыг тусад нь хамгаална, эс бөгөөс энэ тал эвдэрвэл анзаарагдахгүй.
     _assert_field_rejected("lab", bad, others)
 
 

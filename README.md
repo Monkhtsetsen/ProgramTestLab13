@@ -85,12 +85,13 @@ Pynguin-ий assertion-ууд кодын **одоогийн** зан төлөв�
 
 ## Хэсэг B: Hypothesis — шинж чанарт суурилсан тест
 
-Файл: `tests_hypothesis/test_properties.py` — **19 шинж чанар, 5 өөр төрөл**:
+Файл: `tests_hypothesis/test_properties.py` — **20 шинж чанар, 5 өөр төрөл** (B1 үед 19; B2-д доорх
+шалтгаанаар `test_total_score_lab_below_range_raises` нэмсэн):
 
 | Төрөл | Шинж чанарууд |
 |---|---|
 | Гаралтын олонлог | `test_letter_grade_in_valid_set` (A–F), `test_scholarship_in_valid_set` ({0, 50, 70, 100}) |
-| Алдааны гэрээ | `test_letter_grade_out_of_range_raises`, `test_gpa_empty_raises`, `test_gpa_with_invalid_score_raises`, `test_scholarship_bad_gpa_raises`, `test_scholarship_negative_credits_raises`, `total_score`-ийн **талбар бүрд** тусдаа 5 шинж (`test_total_score_{att,lab,quiz1,quiz2,exam}_out_of_range_raises`) |
+| Алдааны гэрээ | `test_letter_grade_out_of_range_raises`, `test_gpa_empty_raises`, `test_gpa_with_invalid_score_raises`, `test_scholarship_bad_gpa_raises`, `test_scholarship_negative_credits_raises`, `total_score`-ийн **талбар бүрд** тусдаа 5 шинж (`test_total_score_{att,lab,quiz1,quiz2,exam}_out_of_range_raises`) + `test_total_score_lab_below_range_raises` |
 | Монотон | `test_letter_grade_monotonic`, `test_scholarship_monotonic` (gpa ба кредит өсөхөд тэтгэлэг буурахгүй) |
 | Муж / инвариант | `test_gpa_in_range` (0–4), `test_scholarship_violation_gives_zero`, `test_total_score_in_range_and_is_sum` (0–100, нийлбэртэй тэнцүү) |
 | Метаморф | `test_gpa_metamorphic_permute_and_duplicate` (дараалал солих, давхардуулах), `test_total_score_metamorphic_add_points` (нэг талбарт d нэмэхэд нийлбэр d-ээр өснө) |
@@ -132,3 +133,41 @@ Hypothesis-ийн «Explanation» хэсэг ч алдаатай тохиолд�
 олсон. Шалтгаан нь стратеги: `outside(0, 40)` нь хилийн яг гаднах утгуудыг (41, 40.000…01) Hypothesis
 байнга сонгодог, бусад талбарууд үргэлж хүчинтэй. Багшийн хэмжилттэй харьцуулбал — бүх талбарыг нэгэн зэрэг
 өргөн мужаас үүсгэвэл «бусад нь хүчинтэй» тохиолдол ховор болдог тул алдаа ховор олддог байсан.
+
+### Сөрөг жишээг тогтоох (`@example` + `xfail`)
+
+Олдсон жишээ зөвхөн `.hypothesis/` (gitignore-д) хавтсанд хадгалагддаг тул шинэ clone дээр санамсаргүй
+үүсгэлт түүнийг дахин олохгүй байж болно. Иймд тестэд шууд бичиж тогтоосон, `calc.py`-г засаагүй:
+
+```python
+@pytest.mark.xfail(
+    strict=True,
+    reason="calc.py алдаа: lab-ийн дээд хил 50 (спек: 0-40) — total_score(0, 41, 0, 0, 0) ValueError өгөхгүй",
+)
+@given(bad=outside(*LIMITS["lab"]), others=_others("lab"))
+@example(bad=41, others={"att": 0, "quiz1": 0, "quiz2": 0, "exam": 0})  # results/hypothesis-bug.txt-ийн сөрөг жишээ
+def test_total_score_lab_out_of_range_raises(bad, others):
+    _assert_field_rejected("lab", bad, others)
+```
+
+`@example` нь санамсаргүй үүсгэлтээс өмнө үргэлж ажилладаг тул тест `.hypothesis/`-гүй ч гэсэн тогтвортой
+унана (xfailed). `strict=True` нь алдаа засагдвал (XPASS) тестийг улаан болгож, xfail-ийг арилгахыг сануулна.
+
+**Ажиглалт — xfail нь гэрээний ажиллаж буй хэсгийг далдалдаг.** Эхний хамралтын хэмжилтэд мөр 63
+(`raise ValueError("Лаб 0-40 хооронд")`) хамрагдаагүй гарсан: `@example(bad=41)` эхэлж ажиллаад шууд унасан
+тул Hypothesis тухайн тестийн бусад (жишээ нь сөрөг) lab утгуудыг огт ажиллуулаагүй. Өөрөөр хэлбэл xfail
+тавьсны дараа lab-ийн доод хилийн шалгалт эвдэрсэн ч ямар ч тест анзаарахгүй болж байсан. Иймд кодын
+спекийг **хангаж буй** доод талыг тусад нь хамгаалах `test_total_score_lab_below_range_raises` (lab < 0 →
+ValueError, ногоон) шинжийг нэмсэн.
+
+```bash
+pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing \
+       --cov-report=json:results/cov-hypothesis.json 2>&1 | tee results/pytest-hypothesis.txt
+python covpct.py results/cov-hypothesis.json
+```
+
+Үр дүн (`results/pytest-hypothesis.txt`): **19 passed, 1 xfailed** — xfail-ээс бусад нь ногоон.
+
+```
+results/cov-hypothesis.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+```

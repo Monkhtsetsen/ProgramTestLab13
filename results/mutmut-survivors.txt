@@ -1,0 +1,70 @@
+# mutmut: амьд үлдсэн мутант бүрийн өөрчлөлт (mutants/calc.py-аас, анхны функцтэй харьцуулав)
+# [N/4] = 4 багцаас хэдэд нь амьд үлдсэн; багц бүрийн жагсаалт results/mutmut-<багц>.txt-д
+
+[4/4] x_gpa__mutmut_2: -        raise ValueError("Дүнгүй голч бодох боломжгүй")  =>  +        raise ValueError(None)
+[4/4] x_gpa__mutmut_3: -        raise ValueError("Дүнгүй голч бодох боломжгүй")  =>  +        raise ValueError("XXДүнгүй голч бодох боломжгүйXX")
+[4/4] x_gpa__mutmut_4: -        raise ValueError("Дүнгүй голч бодох боломжгүй")  =>  +        raise ValueError("дүнгүй голч бодох боломжгүй")
+[4/4] x_gpa__mutmut_5: -        raise ValueError("Дүнгүй голч бодох боломжгүй")  =>  +        raise ValueError("ДҮНГҮЙ ГОЛЧ БОДОХ БОЛОМЖГҮЙ")
+[1/4] x_gpa__mutmut_6: -    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)  =>  +    return sum(_POINTS[letter_grade(s)] for s in scores) * len(scores)
+[2/4] x_letter_grade__mutmut_11: -    if score >= 80:  =>  +    if score > 80:
+[2/4] x_letter_grade__mutmut_12: -    if score >= 80:  =>  +    if score >= 81:
+[1/4] x_letter_grade__mutmut_13: -        return "B"  =>  +        return "XXBXX"
+[1/4] x_letter_grade__mutmut_14: -        return "B"  =>  +        return "b"
+[2/4] x_letter_grade__mutmut_15: -    if score >= 70:  =>  +    if score > 70:
+[2/4] x_letter_grade__mutmut_16: -    if score >= 70:  =>  +    if score >= 71:
+[2/4] x_letter_grade__mutmut_19: -    if score >= 60:  =>  +    if score > 60:
+[1/4] x_letter_grade__mutmut_2: -    if score < 0 or score > 100:  =>  +    if score <= 0 or score > 100:
+[2/4] x_letter_grade__mutmut_20: -    if score >= 60:  =>  +    if score >= 61:
+[1/4] x_letter_grade__mutmut_3: -    if score < 0 or score > 100:  =>  +    if score < 1 or score > 100:
+[1/4] x_letter_grade__mutmut_4: -    if score < 0 or score > 100:  =>  +    if score < 0 or score >= 100:
+[1/4] x_letter_grade__mutmut_5: -    if score < 0 or score > 100:  =>  +    if score < 0 or score > 101:
+[4/4] x_letter_grade__mutmut_6: -        raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")  =>  +        raise ValueError(None)
+[2/4] x_letter_grade__mutmut_7: -    if score >= 90:  =>  +    if score > 90:
+[2/4] x_letter_grade__mutmut_8: -    if score >= 90:  =>  +    if score >= 91:
+[4/4] x_scholarship__mutmut_10: -        raise ValueError("Буруу оролт")  =>  +        raise ValueError("XXБуруу оролтXX")
+[4/4] x_scholarship__mutmut_11: -        raise ValueError("Буруу оролт")  =>  +        raise ValueError("буруу оролт")
+[4/4] x_scholarship__mutmut_12: -        raise ValueError("Буруу оролт")  =>  +        raise ValueError("БУРУУ ОРОЛТ")
+[1/4] x_scholarship__mutmut_14: -    if gpa_val >= 3.8 and credits >= 15:  =>  +    if gpa_val >= 3.8 or credits >= 15:
+[1/4] x_scholarship__mutmut_15: -    if gpa_val >= 3.8 and credits >= 15:  =>  +    if gpa_val > 3.8 and credits >= 15:
+[1/4] x_scholarship__mutmut_16: -    if gpa_val >= 3.8 and credits >= 15:  =>  +    if gpa_val >= 4.8 and credits >= 15:
+[2/4] x_scholarship__mutmut_17: -    if gpa_val >= 3.8 and credits >= 15:  =>  +    if gpa_val >= 3.8 and credits > 15:
+[2/4] x_scholarship__mutmut_18: -    if gpa_val >= 3.8 and credits >= 15:  =>  +    if gpa_val >= 3.8 and credits >= 16:
+[1/4] x_scholarship__mutmut_20: -    if gpa_val >= 3.4 and credits >= 12:  =>  +    if gpa_val >= 3.4 or credits >= 12:
+[2/4] x_scholarship__mutmut_21: -    if gpa_val >= 3.4 and credits >= 12:  =>  +    if gpa_val > 3.4 and credits >= 12:
+[2/4] x_scholarship__mutmut_22: -    if gpa_val >= 3.4 and credits >= 12:  =>  +    if gpa_val >= 4.4 and credits >= 12:
+[2/4] x_scholarship__mutmut_23: -    if gpa_val >= 3.4 and credits >= 12:  =>  +    if gpa_val >= 3.4 and credits > 12:
+[2/4] x_scholarship__mutmut_24: -    if gpa_val >= 3.4 and credits >= 12:  =>  +    if gpa_val >= 3.4 and credits >= 13:
+[2/4] x_scholarship__mutmut_25: -        return 70  =>  +        return 71
+[1/4] x_scholarship__mutmut_26: -    if gpa_val >= 3.0:  =>  +    if gpa_val > 3.0:
+[1/4] x_scholarship__mutmut_27: -    if gpa_val >= 3.0:  =>  +    if gpa_val >= 4.0:
+[1/4] x_scholarship__mutmut_3: -    if gpa_val < 0 or gpa_val > 4 or credits < 0:  =>  +    if gpa_val <= 0 or gpa_val > 4 or credits < 0:
+[1/4] x_scholarship__mutmut_4: -    if gpa_val < 0 or gpa_val > 4 or credits < 0:  =>  +    if gpa_val < 1 or gpa_val > 4 or credits < 0:
+[1/4] x_scholarship__mutmut_5: -    if gpa_val < 0 or gpa_val > 4 or credits < 0:  =>  +    if gpa_val < 0 or gpa_val >= 4 or credits < 0:
+[1/4] x_scholarship__mutmut_6: -    if gpa_val < 0 or gpa_val > 4 or credits < 0:  =>  +    if gpa_val < 0 or gpa_val > 5 or credits < 0:
+[4/4] x_scholarship__mutmut_9: -        raise ValueError("Буруу оролт")  =>  +        raise ValueError(None)
+[3/4] x_total_score__mutmut_13: -    if lab < 0 or lab > 50:  =>  +    if lab < 0 or lab >= 50:
+[3/4] x_total_score__mutmut_14: -    if lab < 0 or lab > 50:  =>  +    if lab < 0 or lab > 51:
+[4/4] x_total_score__mutmut_15: -        raise ValueError("Лаб 0-40 хооронд")  =>  +        raise ValueError(None)
+[4/4] x_total_score__mutmut_16: -        raise ValueError("Лаб 0-40 хооронд")  =>  +        raise ValueError("XXЛаб 0-40 хоорондXX")
+[4/4] x_total_score__mutmut_17: -        raise ValueError("Лаб 0-40 хооронд")  =>  +        raise ValueError("лаб 0-40 хооронд")
+[4/4] x_total_score__mutmut_18: -        raise ValueError("Лаб 0-40 хооронд")  =>  +        raise ValueError("ЛАБ 0-40 ХООРОНД")
+[1/4] x_total_score__mutmut_24: -    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:  =>  +    if quiz1 < 0 or quiz1 >= 10 or quiz2 < 0 or quiz2 > 10:
+[1/4] x_total_score__mutmut_25: -    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:  =>  +    if quiz1 < 0 or quiz1 > 11 or quiz2 < 0 or quiz2 > 10:
+[1/4] x_total_score__mutmut_28: -    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:  =>  +    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 >= 10:
+[1/4] x_total_score__mutmut_29: -    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 10:  =>  +    if quiz1 < 0 or quiz1 > 10 or quiz2 < 0 or quiz2 > 11:
+[4/4] x_total_score__mutmut_30: -        raise ValueError("Сорил 0-10 хооронд")  =>  +        raise ValueError(None)
+[4/4] x_total_score__mutmut_31: -        raise ValueError("Сорил 0-10 хооронд")  =>  +        raise ValueError("XXСорил 0-10 хоорондXX")
+[4/4] x_total_score__mutmut_32: -        raise ValueError("Сорил 0-10 хооронд")  =>  +        raise ValueError("сорил 0-10 хооронд")
+[4/4] x_total_score__mutmut_33: -        raise ValueError("Сорил 0-10 хооронд")  =>  +        raise ValueError("СОРИЛ 0-10 ХООРОНД")
+[2/4] x_total_score__mutmut_37: -    if exam < 0 or exam > 30:  =>  +    if exam < 0 or exam >= 30:
+[1/4] x_total_score__mutmut_38: -    if exam < 0 or exam > 30:  =>  +    if exam < 0 or exam > 31:
+[4/4] x_total_score__mutmut_39: -        raise ValueError("Шалгалт 0-30 хооронд")  =>  +        raise ValueError(None)
+[1/4] x_total_score__mutmut_4: -    if att < 0 or att > 10:  =>  +    if att < 0 or att >= 10:
+[4/4] x_total_score__mutmut_40: -        raise ValueError("Шалгалт 0-30 хооронд")  =>  +        raise ValueError("XXШалгалт 0-30 хоорондXX")
+[4/4] x_total_score__mutmut_41: -        raise ValueError("Шалгалт 0-30 хооронд")  =>  +        raise ValueError("шалгалт 0-30 хооронд")
+[4/4] x_total_score__mutmut_42: -        raise ValueError("Шалгалт 0-30 хооронд")  =>  +        raise ValueError("ШАЛГАЛТ 0-30 ХООРОНД")
+[1/4] x_total_score__mutmut_5: -    if att < 0 or att > 10:  =>  +    if att < 0 or att > 11:
+[4/4] x_total_score__mutmut_6: -        raise ValueError("Ирц 0-10 хооронд")  =>  +        raise ValueError(None)
+[4/4] x_total_score__mutmut_7: -        raise ValueError("Ирц 0-10 хооронд")  =>  +        raise ValueError("XXИрц 0-10 хоорондXX")
+[4/4] x_total_score__mutmut_8: -        raise ValueError("Ирц 0-10 хооронд")  =>  +        raise ValueError("ирц 0-10 хооронд")
+[4/4] x_total_score__mutmut_9: -        raise ValueError("Ирц 0-10 хооронд")  =>  +        raise ValueError("ИРЦ 0-10 ХООРОНД")

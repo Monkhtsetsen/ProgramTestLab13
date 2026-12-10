@@ -1,0 +1,219 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/d/projects/programlab13/ProgramTestLab13
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 175 items
+
+tests_ai1/test_calc.py ................................................. [ 28%]
+.................................FFFF........F.......................... [ 69%]
+...................................................F.F                   [100%]
+
+=================================== FAILURES ===================================
+_____________ test_total_score_out_of_range_raises[0-40.01-0-0-0] ______________
+
+att = 0, lab = 40.01, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # attendance 0-10
+            (-1, 0, 0, 0, 0),
+            (11, 0, 0, 0, 0),
+            (10.01, 0, 0, 0, 0),
+            # lab 0-40
+            (0, -1, 0, 0, 0),
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 45, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+            (0, 51, 0, 0, 0),
+            # quiz1 0-10
+            (0, 0, -1, 0, 0),
+            (0, 0, 11, 0, 0),
+            # quiz2 0-10
+            (0, 0, 0, -1, 0),
+            (0, 0, 0, 11, 0),
+            # exam 0-30
+            (0, 0, 0, 0, -1),
+            (0, 0, 0, 0, 31),
+            (0, 0, 0, 0, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:196: Failed
+_______________ test_total_score_out_of_range_raises[0-41-0-0-0] _______________
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # attendance 0-10
+            (-1, 0, 0, 0, 0),
+            (11, 0, 0, 0, 0),
+            (10.01, 0, 0, 0, 0),
+            # lab 0-40
+            (0, -1, 0, 0, 0),
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 45, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+            (0, 51, 0, 0, 0),
+            # quiz1 0-10
+            (0, 0, -1, 0, 0),
+            (0, 0, 11, 0, 0),
+            # quiz2 0-10
+            (0, 0, 0, -1, 0),
+            (0, 0, 0, 11, 0),
+            # exam 0-30
+            (0, 0, 0, 0, -1),
+            (0, 0, 0, 0, 31),
+            (0, 0, 0, 0, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:196: Failed
+_______________ test_total_score_out_of_range_raises[0-45-0-0-0] _______________
+
+att = 0, lab = 45, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # attendance 0-10
+            (-1, 0, 0, 0, 0),
+            (11, 0, 0, 0, 0),
+            (10.01, 0, 0, 0, 0),
+            # lab 0-40
+            (0, -1, 0, 0, 0),
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 45, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+            (0, 51, 0, 0, 0),
+            # quiz1 0-10
+            (0, 0, -1, 0, 0),
+            (0, 0, 11, 0, 0),
+            # quiz2 0-10
+            (0, 0, 0, -1, 0),
+            (0, 0, 0, 11, 0),
+            # exam 0-30
+            (0, 0, 0, 0, -1),
+            (0, 0, 0, 0, 31),
+            (0, 0, 0, 0, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:196: Failed
+_______________ test_total_score_out_of_range_raises[0-50-0-0-0] _______________
+
+att = 0, lab = 50, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            # attendance 0-10
+            (-1, 0, 0, 0, 0),
+            (11, 0, 0, 0, 0),
+            (10.01, 0, 0, 0, 0),
+            # lab 0-40
+            (0, -1, 0, 0, 0),
+            (0, 40.01, 0, 0, 0),
+            (0, 41, 0, 0, 0),
+            (0, 45, 0, 0, 0),
+            (0, 50, 0, 0, 0),
+            (0, 51, 0, 0, 0),
+            # quiz1 0-10
+            (0, 0, -1, 0, 0),
+            (0, 0, 11, 0, 0),
+            # quiz2 0-10
+            (0, 0, 0, -1, 0),
+            (0, 0, 0, 11, 0),
+            # exam 0-30
+            (0, 0, 0, 0, -1),
+            (0, 0, 0, 0, 31),
+            (0, 0, 0, 0, 30.01),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:196: Failed
+____________________ test_total_score_lab_upper_bound_is_40 ____________________
+
+    def test_total_score_lab_upper_bound_is_40():
+        assert calc.total_score(0, 40, 0, 0, 0) == 40
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:202: Failed
+_______ test_total_score_result_always_between_0_and_100[30-10-10-41-10] _______
+
+att = 10, lab = 41, quiz1 = 10, quiz2 = 10, exam = 30
+
+    @pytest.mark.parametrize("att", [0, 10])
+    @pytest.mark.parametrize("lab", [0, 20, 40, 41, 50])
+    @pytest.mark.parametrize("quiz1", [0, 10])
+    @pytest.mark.parametrize("quiz2", [0, 10])
+    @pytest.mark.parametrize("exam", [0, 30])
+    def test_total_score_result_always_between_0_and_100(att, lab, quiz1, quiz2, exam):
+        try:
+            result = calc.total_score(att, lab, quiz1, quiz2, exam)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100
+E       assert 101 <= 100
+
+tests_ai1/test_calc.py:216: AssertionError
+_______ test_total_score_result_always_between_0_and_100[30-10-10-50-10] _______
+
+att = 10, lab = 50, quiz1 = 10, quiz2 = 10, exam = 30
+
+    @pytest.mark.parametrize("att", [0, 10])
+    @pytest.mark.parametrize("lab", [0, 20, 40, 41, 50])
+    @pytest.mark.parametrize("quiz1", [0, 10])
+    @pytest.mark.parametrize("quiz2", [0, 10])
+    @pytest.mark.parametrize("exam", [0, 30])
+    def test_total_score_result_always_between_0_and_100(att, lab, quiz1, quiz2, exam):
+        try:
+            result = calc.total_score(att, lab, quiz1, quiz2, exam)
+        except ValueError:
+            return
+>       assert 0 <= result <= 100
+E       assert 110 <= 100
+
+tests_ai1/test_calc.py:216: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-before.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range_raises[0-40.01-0-0-0]
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range_raises[0-41-0-0-0]
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range_raises[0-45-0-0-0]
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range_raises[0-50-0-0-0]
+FAILED tests_ai1/test_calc.py::test_total_score_lab_upper_bound_is_40 - Faile...
+FAILED tests_ai1/test_calc.py::test_total_score_result_always_between_0_and_100[30-10-10-41-10]
+FAILED tests_ai1/test_calc.py::test_total_score_result_always_between_0_and_100[30-10-10-50-10]
+======================== 7 failed, 168 passed in 1.99s =========================

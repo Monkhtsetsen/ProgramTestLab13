@@ -171,3 +171,74 @@ python covpct.py results/cov-hypothesis.json
 ```
 results/cov-hypothesis.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
 ```
+
+---
+
+## Хэсэг C: LLM — хоёр AI-гийн уралдаан
+
+| | AI | Загвар | Prompt | Тест |
+|---|---|---|---|---|
+| AI 1 | Claude (Anthropic) | Claude Opus 5.5 (`claude-opus-5-5`), Claude Code-ийн контекстгүй шинэ sub-agent | `prompts/ai1.md` | `tests_ai1/test_calc.py` |
+| AI 2 | ChatGPT (OpenAI) | TODO-MODEL, chatgpt.com | `prompts/ai2.md` | `tests_ai2/test_calc.py` |
+
+Хоёуланд нь **ижил** prompt өгсөн: лабын жишээ prompt + `calc.py`-гийн бүтэн агуулга (спецификацитай docstring).
+AI-гийн гаралтыг өөрчлөлгүй хадгалж ажиллуулаад, оюутны засвар бүрийг кодонд `[Оюутны засвар]` гэж тэмдэглэсэн.
+
+### Ажиллуулалт
+
+| Алхам | AI 1 (Claude) | AI 2 (ChatGPT) |
+|---|---|---|
+| AI-гийн анхны гаралт, өөрчлөөгүй | 7 failed, 168 passed (`results/pytest-ai1-before.txt`) | `ModuleNotFoundError: No module named 'lab13'` — 0 тест (`results/pytest-ai2-raw.txt`) |
+| Import засварын дараа (давталтын өмнө) | — | 1 failed, 59 passed (`results/pytest-ai2-before.txt`) |
+| Давталтын дараа, xfail тэмдэглэсэн | 511 passed, 17 xfailed (`results/pytest-ai1-after.txt`) | 149 passed, 2 xfailed (`results/pytest-ai2-after.txt`) |
+
+### Засварын бүртгэл (улаан тест бүр спецификацитай тулгасан)
+
+| AI | Тест | Алдааны мөр | Аль нь буруу | Юу хийсэн |
+|---|---|---|---|---|
+| AI 1 | `test_total_score_out_of_range_raises[0-40.01-0-0-0]`, `[0-41-…]`, `[0-45-…]`, `[0-50-…]` (4) | `Failed: DID NOT RAISE <class 'ValueError'>` | **Код** (`calc.py:62` `lab > 50`, спек 0–40) | `pytest.param(..., marks=xfail(strict=True))` |
+| AI 1 | `test_total_score_lab_upper_bound_is_40` | `DID NOT RAISE` — `total_score(0, 41, 0, 0, 0)` | **Код** | `@xfail(strict=True)` |
+| AI 1 | `test_total_score_result_always_between_0_and_100[30-10-10-41-10]`, `[30-10-10-50-10]` (2) | `assert 101 <= 100`, `assert 110 <= 100` | **Код** (lab>40 хүлээн авснаас нийлбэр 100-аас хэтэрсэн) | Олон parametrize-ийн хослолоос зөвхөн lab>40 ба нийлбэр>100 үед `request.applymarker(xfail(strict=True))` |
+| AI 1 (давталт) | `test_total_score_each_field_just_above_upper_raises[lab-0-40]` | `DID NOT RAISE` — lab=40.01 | **Код** | `name == "lab"` үед `request.applymarker(xfail)` |
+| AI 1 (давталт) | `test_total_score_each_field_above_upper_with_others_max_raises[lab-0-40]` | `DID NOT RAISE` — lab=41, бусад нь дээд хилдээ | **Код** | `name == "lab"` үед `request.applymarker(xfail)` |
+| AI 1 (давталт) | `test_total_score_lab_between_40_and_50_raises[40.5, 42, 45, 49.99, 50]` (5) | `DID NOT RAISE` | **Код** | `@xfail(strict=True)` |
+| AI 1 (давталт) | `test_total_score_never_exceeds_100_with_max_others[40.01, 45, 50]` (3) | `assert result <= 100` (100.01, 105, 110) | **Код** | `@xfail(strict=True)` |
+| AI 2 | Бүх файл (`from lab13 import ...`) | `ModuleNotFoundError: No module named 'lab13'` | **AI** (модулийн нэрийг таамагласан) | Import мөрийг `from calc import ...` болгож **зассан** |
+| AI 2 | `test_total_score_lab_maximum_is_40` | `DID NOT RAISE` — `total_score(10, 41, 10, 10, 30)` | **Код** | `@xfail(strict=True)` |
+| AI 2 (давталт) | `test_total_score_fractional_invalid_inputs[5-40.001-5-5-15]` | `DID NOT RAISE` | **Код** | `pytest.param(..., marks=xfail(strict=True))` |
+
+Алдааг барьсан тестийг нэг ч устгаагүй. Спекийн хүлээлтийг буруу бичсэн (hallucination) тест аль ч AI-д
+гараагүй — улаан тест бүр нэг л шалтгаантай: `calc.py:62` дээрх lab-ийн дээд хил 50.
+
+**Ажиглалт:**
+- AI 2-ийн давталтад нэмсэн `test_*_invalid_types` тестүүд (`str`/`None` → `TypeError`) нь спецификацид
+  **заагаагүй** зан төлөвийг шалгаж байгаа — ногоон гарсан ч эдгээр нь Pynguin-ийнх шиг кодын одоогийн зан
+  төлөвийг тогтоосон тест. AI өөрөө ч үүнийг анхааруулсан.
+- AI 2-ийн тайлбар «lab=50 үед нийлбэр 110» гэж зөв хэлсэн ч тийм тест кодод бичээгүй — AI-гийн тайлбар ба
+  бодит кодыг тулгаж шалгах шаардлагатайг харуулав.
+
+### Хамралтаар давтах (iteration)
+
+```
+results/cov-ai1-before.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+results/cov-ai1-after.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+results/cov-ai2-before.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+results/cov-ai2-after.json: Line 39/39 = 100.0%  Branch 30/30 = 100.0%
+```
+
+Хоёр AI-гийн анхны багц аль хэдийн 100% мөр, салааны хамралттай байсан тул term-missing-ийн «Missing» багана
+хоосон, хамралтаар нэмэх зүйл үлдээгүй. Иймд давталтын prompt-д тайланг өгөөд «хамралт зөвхөн мөр ажилласныг
+харуулна — спекийн дагуу шалгагдаагүй зааг, алдааны замыг нэм» гэж хүссэн. Хамралт өөрчлөгдөөгүй (100% → 100%)
+ч AI 1 353 тест (10 нь алдааг дахин барьсан), AI 2 91 тест (1 нь алдааг барьсан) нэмсэн. Хамралтын хэмжүүр
+энд «хангалттай» гэж дохио өгсөн ч спекийн зааг утгууд (40.001, 40.5 …) дутуу байсан нь хамралт ба алдаа
+олдоц хоёрын ялгааг дахин харуулав.
+
+### Аль нэг AI нуугдсан алдааг олсон уу?
+
+**Тийм, хоёулаа олсон** — анхны хариултдаа л: AI 1 нь `lab` = 40.01/41/45/50 утгуудыг хүчингүй гэж шалгасан
+4 тест + `test_total_score_lab_upper_bound_is_40`, AI 2 нь `test_total_score_lab_maximum_is_40`. Энэ нь
+**спецификацийг өгсөн** учраас л боломжтой болсон: AI нь docstring-ийн «лаб 0-40» заалтаас хүлээгдэх утгыг
+(хил 40) гаргаж, кодоос үл хамааран тест бичсэн — өөрөөр хэлбэл спек нь oracle болж ажилласан. Спекгүйгээр
+зөвхөн кодыг өгсөн бол AI кодын `lab > 50`-ийг л «зөв» гэж үзэж 50-ийг хил гэж тестлэх байсан (Pynguin-ий
+regression assertion-тэй адил). Мөн AI 2 тайлбартаа алдааг шууд нэрлэсэн нь AI кодыг уншиж спектэй
+харьцуулдаг давуу талыг харуулна.

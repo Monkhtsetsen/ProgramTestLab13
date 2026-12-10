@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/d/projects/programlab13/ProgramTestLab13
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests_ai2/test_calc.py ____________________
+ImportError while importing test module '/mnt/d/projects/programlab13/ProgramTestLab13/tests_ai2/test_calc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests_ai2/test_calc.py:3: in <module>
+    from lab13 import letter_grade, gpa, scholarship, total_score
+E   ModuleNotFoundError: No module named 'lab13'
+=========================== short test summary info ============================
+ERROR tests_ai2/test_calc.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 2.64s ===============================
